@@ -1,0 +1,257 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elegant Calculator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+        135deg,
+        #F4F6F8,
+        #E8EEF3
+    );
+    padding:20px;
+}
+
+/* Calculator Card */
+
+.calculator{
+    width:360px;
+    padding:25px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.6);
+    box-shadow:
+    0 15px 35px rgba(0,0,0,0.08);
+}
+
+/* Display */
+
+.display{
+    width:100%;
+    height:110px;
+    border:none;
+    outline:none;
+    background:#ffffff;
+    border-radius:22px;
+    text-align:right;
+    padding:20px;
+    font-size:2.2rem;
+    color:#3D4A5A;
+    box-shadow:
+    inset 3px 3px 10px rgba(0,0,0,0.04);
+    margin-bottom:20px;
+}
+
+/* Buttons */
+
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+button{
+    height:65px;
+    border:none;
+    border-radius:18px;
+    font-size:1.1rem;
+    font-weight:500;
+    cursor:pointer;
+    transition:all .25s ease;
+}
+
+/* Number Buttons */
+
+.number{
+    background:#F8FAFC;
+    color:#475569;
+}
+
+.number:hover{
+    background:#EEF3F8;
+    transform:translateY(-2px);
+}
+
+/* Operators */
+
+.operator{
+    background:#DDE8F2;
+    color:#43627D;
+}
+
+.operator:hover{
+    background:#D2E0EC;
+}
+
+/* Equal */
+
+.equal{
+    background:#B8CBDD;
+    color:white;
+    grid-column:span 2;
+}
+
+.equal:hover{
+    background:#A9C0D6;
+}
+
+/* Clear */
+
+.clear{
+    background:#E8D9D6;
+    color:#8A5A55;
+}
+
+.clear:hover{
+    background:#E0CCC8;
+}
+
+/* Delete */
+
+.delete{
+    background:#E9E6D8;
+    color:#7B7153;
+}
+
+.delete:hover{
+    background:#DDD8C5;
+}
+
+/* Title */
+
+.title{
+    text-align:center;
+    margin-bottom:18px;
+    color:#556372;
+    font-size:1rem;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+button:active{
+    transform:scale(0.95);
+}
+
+</style>
+</head>
+<body>
+
+<div class="calculator">
+
+<div class="title">
+Elegant Calculator
+</div>
+
+<input
+type="text"
+class="display"
+id="display"
+readonly>
+
+<div class="buttons">
+
+<button class="clear" onclick="clearDisplay()">AC</button>
+<button class="delete" onclick="deleteLast()">⌫</button>
+<button class="operator" onclick="append('%')">%</button>
+<button class="operator" onclick="append('/')">÷</button>
+
+<button class="number" onclick="append('7')">7</button>
+<button class="number" onclick="append('8')">8</button>
+<button class="number" onclick="append('9')">9</button>
+<button class="operator" onclick="append('*')">×</button>
+
+<button class="number" onclick="append('4')">4</button>
+<button class="number" onclick="append('5')">5</button>
+<button class="number" onclick="append('6')">6</button>
+<button class="operator" onclick="append('-')">−</button>
+
+<button class="number" onclick="append('1')">1</button>
+<button class="number" onclick="append('2')">2</button>
+<button class="number" onclick="append('3')">3</button>
+<button class="operator" onclick="append('+')">+</button>
+
+<button class="number" onclick="append('0')">0</button>
+<button class="number" onclick="append('.')">.</button>
+<button class="equal" onclick="calculate()">=</button>
+
+</div>
+
+</div>
+
+<script>
+
+const display = document.getElementById('display');
+
+function append(value){
+    display.value += value;
+}
+
+function clearDisplay(){
+    display.value = '';
+}
+
+function deleteLast(){
+    display.value = display.value.slice(0,-1);
+}
+
+function calculate(){
+    try{
+        display.value = eval(display.value);
+    }
+    catch{
+        display.value = 'Error';
+        setTimeout(()=>{
+            display.value='';
+        },1200);
+    }
+}
+
+/* Keyboard Support */
+
+document.addEventListener('keydown',(e)=>{
+
+if(
+    (e.key >= '0' && e.key <= '9') ||
+    ['+','-','*','/','.','%'].includes(e.key)
+){
+    append(e.key);
+}
+
+if(e.key === 'Enter'){
+    calculate();
+}
+
+if(e.key === 'Backspace'){
+    deleteLast();
+}
+
+if(e.key === 'Escape'){
+    clearDisplay();
+}
+
+});
+
+</script>
+
+</body>
+</html>
+```
